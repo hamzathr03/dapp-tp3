@@ -2,15 +2,20 @@
 pragma solidity ^0.8.0;
 
 contract Signe {
-    function estPositif(int nombre) public pure returns (bool) {
+    event SigneVerifie(address indexed par, int nombre, string signe);
+
+    function estPositif(int nombre) public returns (bool) {
+        emit SigneVerifie(msg.sender, nombre, "positif");
         return nombre > 0;
     }
 
-    function estNegatif(int nombre) public pure returns (bool) {
+    function estNegatif(int nombre) public returns (bool) {
+        emit SigneVerifie(msg.sender, nombre, "negatif");
         return nombre < 0;
     }
 
-    function estNul(int nombre) public pure returns (bool) {
+    function estNul(int nombre) public returns (bool) {
+        emit SigneVerifie(msg.sender, nombre, "nul");
         return nombre == 0;
     }
 }

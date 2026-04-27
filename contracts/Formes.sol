@@ -5,14 +5,19 @@ abstract contract Forme {
     uint public x;
     uint public y;
 
+    event FormDeplacee(address indexed par, uint ancienX, uint ancienY, uint nouveauX, uint nouveauY);
+
     constructor(uint _x, uint _y) {
         x = _x;
         y = _y;
     }
 
     function deplacerForme(uint dx, uint dy) public {
+        uint ancienX = x;
+        uint ancienY = y;
         x += dx;
         y += dy;
+        emit FormDeplacee(msg.sender, ancienX, ancienY, x, y);
     }
 
     function afficheXY() public view returns (uint, uint) {
@@ -20,7 +25,6 @@ abstract contract Forme {
     }
 
     function afficheInfos() public pure virtual returns (string memory);
-
     function surface() public view virtual returns (uint);
 }
 
@@ -28,9 +32,9 @@ contract Rectangle is Forme {
     uint public lo;
     uint public la;
 
-    constructor(uint _x, uint _y, uint _longueur, uint _largeur)
-        Forme(_x, _y)
-    {
+    event SurfaceCalculee(uint longueur, uint largeur, uint surface);
+
+    constructor(uint _x, uint _y, uint _longueur, uint _largeur) Forme(_x, _y) {
         lo = _longueur;
         la = _largeur;
     }
