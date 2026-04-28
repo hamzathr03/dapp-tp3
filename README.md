@@ -1,8 +1,12 @@
-# 📦 dApp TP3 - Bases du langage Solidity
+# 🔗 dApp TP3 — Blockchain
 
-**Module :** Sécurité et Technologies Blockchain  
-**Filière :** MUS IIIA, S2 — AU : 2025/2026  
-**Professeur :** M. OUALLA
+## Projet de Fin de Module
+**Développement d'une dApp pour le TP 3**  
+*Solidity, Truffle, ReactJS et MetaMask*
+
+> **Module :** Sécurité et Technologies Blockchain  
+> **Filière :** MUS IIIA — S2 — AU : 2025/2026  
+> **Professeur :** M. OUALLA
 
 ---
 
@@ -11,101 +15,124 @@
 ```
 dapp-tp3/
 ├── contracts/
-│   ├── Somme.sol           # Exercice 1
-│   ├── Conversion.sol      # Exercice 2
-│   ├── GestionChaines.sol  # Exercice 3
-│   ├── Signe.sol           # Exercice 4
-│   ├── Parite.sol          # Exercice 5
-│   ├── Tableaux.sol        # Exercice 6
-│   ├── Formes.sol          # Exercice 7
-│   └── Payment.sol         # Exercice 8
+│   ├── Somme.sol           # Exercice 1 — Somme de deux variables
+│   ├── Conversion.sol      # Exercice 2 — Conversion cryptomonnaies
+│   ├── GestionChaines.sol  # Exercice 3 — Traitement des chaînes
+│   ├── Signe.sol           # Exercice 4 — Signe d'un nombre
+│   ├── Parite.sol          # Exercice 5 — Parité d'un nombre
+│   ├── Tableaux.sol        # Exercice 6 — Gestion des tableaux
+│   ├── Formes.sol          # Exercice 7 — POO Formes géométriques
+│   └── Payment.sol         # Exercice 8 — msg.sender et msg.value
 ├── migrations/
 │   ├── 1_initial_migration.js
 │   └── 2_deploy_contracts.js
 ├── src/
 │   ├── components/
-│   │   └── BlockchainInfo.js
+│   │   └── BlockchainInfo.js   # Composant blockchain info partagé
+│   ├── contracts/              # ABIs des contrats compilés
 │   ├── pages/
 │   │   ├── Home.js
-│   │   ├── Exercice1.js
-│   │   ├── Exercice2.js
-│   │   ├── Exercice3.js
-│   │   ├── Exercice4.js
-│   │   ├── Exercice5.js
-│   │   ├── Exercice6.js
-│   │   ├── Exercice7.js
-│   │   └── Exercice8.js
-│   ├── utils/
-│   │   └── web3Utils.js
-│   ├── App.js
-│   ├── index.js
-│   └── index.css
-├── public/
-│   └── index.html
+│   │   ├── Exercice1.js ... Exercice8.js
+│   ├── App.js                  # Routeur + connexion MetaMask
+│   └── index.js
+├── screenshots/                # Captures d'écran de l'application
 ├── truffle-config.js
 └── package.json
 ```
 
 ---
 
-## 🚀 Instructions de démarrage
+## ⚙️ Technologies utilisées
 
-### 1. Prérequis
+| Technologie | Version | Rôle |
+|-------------|---------|------|
+| Solidity | ^0.8.0 | Smart contracts avec events |
+| Truffle | v5.11.5 | Compilation et déploiement |
+| Ganache CLI | v7.9.2 | Blockchain locale (port 8545) |
+| ReactJS | v18 | Interface utilisateur |
+| Web3.js | v4 | Connexion blockchain |
+| MetaMask | Extension | Wallet et transactions |
+| React Router | v6 | Navigation |
+
+---
+
+## 🚀 Démarrage rapide
+
+### Prérequis
 - Node.js v16+
 - Truffle : `npm install -g truffle`
-- Ganache (GUI ou CLI)
+- MetaMask (extension Chrome)
 
-### 2. Lancer Ganache
-Ouvrir Ganache et créer un Workspace sur le port **7545**.
-
-### 3. Compiler et déployer les contrats
+### 1. Lancer Ganache
 ```bash
-cd dapp-tp3
-truffle compile
-truffle migrate --reset
+npx ganache --deterministic
 ```
 
-### 4. Récupérer les adresses des contrats déployés
-Après `truffle migrate`, noter les adresses affichées dans le terminal.  
-Exemple :
-```
-Deploying 'Somme'... 0xABC123...
-```
-
-### 5. Mettre à jour les adresses dans le frontend
-Dans chaque fichier `src/pages/ExerciceX.js`, remplacer :
-```js
-const CONTRACT_ADDRESS = ""; // ← coller l'adresse ici
+### 2. Compiler et déployer les contrats
+```bash
+npx truffle compile
+npx truffle migrate --reset
 ```
 
-### 6. Lancer le frontend
+### 3. Configurer MetaMask
+- Réseau : `Ganache`
+- URL RPC : `http://127.0.0.1:8545`
+- Chain ID : `1337`
+- Importer un compte Ganache avec la clé privée
+
+### 4. Lancer le frontend
 ```bash
 npm install
 npm start
 ```
-L'application sera disponible sur **http://localhost:3000**
+Application disponible sur **http://localhost:3000**
 
 ---
 
-## 📄 Description des exercices
+## 📋 Les 8 Exercices
 
-| Exercice | Contrat | Description |
-|----------|---------|-------------|
-| 1 | Somme.sol | Somme de deux variables (view + pure) |
-| 2 | Conversion.sol | Conversion Ether ↔ Wei |
-| 3 | GestionChaines.sol | Manipulation de chaînes de caractères |
-| 4 | Signe.sol | Vérifier le signe d'un nombre |
-| 5 | Parite.sol | Vérifier la parité d'un nombre |
-| 6 | Tableaux.sol | Gestion d'un tableau dynamique |
-| 7 | Formes.sol | POO : classe abstraite Forme + Rectangle |
-| 8 | Payment.sol | Transactions avec msg.sender et msg.value |
+| # | Titre | Contrat | Événements |
+|---|-------|---------|------------|
+| 1 | Somme de deux variables | Somme.sol | NombresModifies, AdditionEffectuee |
+| 2 | Conversion des cryptomonnaies | Conversion.sol | ConversionEffectuee |
+| 3 | Traitement des chaînes | GestionChaines.sol | MessageModifie, ChainesConcatenees, ChainesComparees |
+| 4 | Signe d'un nombre | Signe.sol | SigneVerifie |
+| 5 | Parité d'un nombre | Parite.sol | PariteVerifiee |
+| 6 | Gestion des tableaux | Tableaux.sol | NombreAjoute, SommeCalculee |
+| 7 | Formes géométriques (POO) | Formes.sol | FormDeplacee |
+| 8 | msg.sender et msg.value | Payment.sol | PaiementRecu, RetraitEffectue |
 
 ---
 
-## 🛠️ Technologies utilisées
-- **Solidity ^0.8.0** — Smart contracts
-- **Truffle** — Compilation et déploiement
-- **Ganache** — Blockchain locale
-- **ReactJS 18** — Interface utilisateur
-- **React Router v6** — Navigation
-- **Web3.js v4** — Interaction avec la blockchain
+## 🦊 Fonctionnalités MetaMask
+
+- ✅ Bouton **"Connecter MetaMask"** dans la navbar
+- ✅ Affichage de l'adresse du compte connecté
+- ✅ Toutes les transactions signées via MetaMask
+- ✅ Surveillance des changements de compte
+- ✅ Compatible Ganache CLI
+
+---
+
+## 📋 Surveillance des événements
+
+Chaque page affiche une section **"📋 Événements détectés"** qui apparaît automatiquement après chaque transaction et affiche les événements émis par le contrat en temps réel.
+
+---
+
+## 📊 Adresses des contrats déployés
+
+| Contrat | Adresse |
+|---------|---------|
+| Somme | `0x455CD3A9bA4498166d5423a9Cf674195e10f8420` |
+| Conversion | `0xA877bC49772C7889C0980Fc3b9Fa7fEa7494a47B` |
+| GestionChaines | `0x1b3eBbE335C23aB6c6A2C0d0851aA5c6DDb1b9c5` |
+| Signe | `0xE7422d348C6c350586f5411df9F586257f0259dE` |
+| Parite | `0x8508Cea69EA237F6f33Bcb76d8934012a17AD48B` |
+| Tableaux | `0x4EDF007AbaAbD89E6ca41C93fEDaE085BA69ae92` |
+| Rectangle | `0xc744034d9EFd57C1632218694F1e932cB8797e80` |
+| Payment | `0x956008cD4E70a7130933576623424eC4E7829f51` |
+
+---
+
+*Projet réalisé dans le cadre du module Sécurité et Technologies Blockchain — MUS IIIA S2 — AU 2025/2026*
